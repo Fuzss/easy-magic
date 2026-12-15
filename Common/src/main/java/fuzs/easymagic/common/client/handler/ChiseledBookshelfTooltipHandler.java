@@ -3,7 +3,6 @@ package fuzs.easymagic.common.client.handler;
 import fuzs.easymagic.common.EasyMagic;
 import fuzs.easymagic.common.config.ClientConfig;
 import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipRenderHelper;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -25,7 +24,7 @@ import java.util.OptionalInt;
 
 public class ChiseledBookshelfTooltipHandler {
 
-    public static void render(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static void render(GuiGraphicsExtractor guiGraphics) {
         Minecraft minecraft = Minecraft.getInstance();
         if (!canRenderTooltip(minecraft)) return;
         BlockHitResult hitResult = (BlockHitResult) minecraft.hitResult;

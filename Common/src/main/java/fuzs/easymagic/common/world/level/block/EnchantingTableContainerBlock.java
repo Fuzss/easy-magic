@@ -1,7 +1,7 @@
 package fuzs.easymagic.common.world.level.block;
 
-import fuzs.easymagic.common.init.ModRegistry;
-import fuzs.easymagic.common.world.inventory.ModEnchantmentMenu;
+import fuzs.easymagic.common.init.ModBlockEntityTypes;
+import fuzs.easymagic.common.world.inventory.CustomEnchantmentMenu;
 import fuzs.easymagic.common.world.level.block.entity.EnchantingTableContainerBlockEntity;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingEntityBlock;
 import net.minecraft.core.BlockPos;
@@ -46,7 +46,7 @@ public class EnchantingTableContainerBlock extends EnchantingTableBlock implemen
         } else {
             if (level.getBlockEntity(pos) instanceof EnchantingTableContainerBlockEntity blockEntity) {
                 player.openMenu(blockEntity);
-                if (player.containerMenu instanceof ModEnchantmentMenu) {
+                if (player.containerMenu instanceof CustomEnchantmentMenu) {
                     // items might still be in inventory slots, so this needs to update so that enchantment buttons are shown
                     player.containerMenu.slotsChanged(blockEntity);
                 }
@@ -83,6 +83,6 @@ public class EnchantingTableContainerBlock extends EnchantingTableBlock implemen
 
     @Override
     public BlockEntityType<? extends EnchantingTableContainerBlockEntity> getBlockEntityType() {
-        return ModRegistry.ENCHANTING_TABLE_BLOCK_ENTITY_TYPE.value();
+        return ModBlockEntityTypes.ENCHANTING_TABLE_BLOCK_ENTITY_TYPE.value();
     }
 }

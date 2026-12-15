@@ -1,6 +1,6 @@
 package fuzs.easymagic.common.data.tags;
 
-import fuzs.easymagic.common.init.ModRegistry;
+import fuzs.easymagic.common.init.ModTags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -15,6 +15,6 @@ public class ModBlockTagsProvider extends AbstractTagsProvider<Block> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ModRegistry.UNALTERED_ENCHANTING_TABLES_BLOCK_TAG).addOptional("caverns_and_chasms:atoning_table");
+        this.tag(ModTags.Blocks.UNALTERED_ENCHANTING_TABLES_BLOCK_TAG).addOptional("caverns_and_chasms:atoning_table");
     }
 }

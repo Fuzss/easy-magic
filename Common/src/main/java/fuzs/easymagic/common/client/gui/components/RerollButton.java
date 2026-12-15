@@ -2,18 +2,20 @@ package fuzs.easymagic.common.client.gui.components;
 
 import fuzs.easymagic.common.EasyMagic;
 import fuzs.easymagic.common.config.ServerConfig;
-import fuzs.easymagic.common.world.inventory.ModEnchantmentMenu;
+import fuzs.easymagic.common.world.inventory.CustomEnchantmentMenu;
 import fuzs.puzzleslib.common.api.client.gui.v2.GuiGraphicsHelper;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.components.Updatable;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.TickableTexture;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
@@ -22,7 +24,7 @@ import net.minecraft.util.ARGB;
 
 import java.util.Objects;
 
-public class RerollButton extends ImageButton implements TickableTexture {
+public class RerollButton extends ImageButton implements Updatable {
     public static final WidgetSprites REROLL_SLOT_SPRITES = new WidgetSprites(EasyMagic.id(
             "container/enchanting_table/reroll_slot"),
             EasyMagic.id("container/enchanting_table/reroll_slot_disabled"),
@@ -56,15 +58,15 @@ public class RerollButton extends ImageButton implements TickableTexture {
             EasyMagic.id("container/enchanting_table/lapis_large_disabled"),
             EasyMagic.id("container/enchanting_table/lapis_large"));
 
-    private final ModEnchantmentMenu menu;
+    private final CustomEnchantmentMenu menu;
 
-    public RerollButton(int x, int y, OnPress onPress, ModEnchantmentMenu menu) {
+    public RerollButton(int x, int y, OnPress onPress, CustomEnchantmentMenu menu) {
         super(x, y, 38, 27, REROLL_SLOT_SPRITES, onPress);
         this.menu = menu;
     }
 
     @Override
-    public void tick() {
+    public void update(DeltaTracker deltaTracker) {
         this.visible = this.menu.canEnchantItem();
         this.active = this.menu.canUseReroll(this.menu.player);
     }
@@ -72,12 +74,14 @@ public class RerollButton extends ImageButton implements TickableTexture {
     @Override
     public void playDownSound(SoundManager soundManager) {
         // only play this locally as it can easily be spammed
-        soundManager.play(SimpleSoundInstance.forUI(SoundEvents.ENCHANTMENT_TABLE_USE, 1.0F));
+        soundManager.play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ENCHANTMENT_TABLE_USE),
+                1.0F,
+                0.25F));
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractContents(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        super.extractContents(guiGraphics);
         this.extractContentDecorations(guiGraphics);
     }
 
@@ -85,13 +89,13 @@ public class RerollButton extends ImageButton implements TickableTexture {
         int rerollExperiencePointsCost = EasyMagic.CONFIG.get(ServerConfig.class).rerollExperiencePointsCost;
         int rerollCatalystCost = EasyMagic.CONFIG.get(ServerConfig.class).rerollCatalystCost;
         if (rerollExperiencePointsCost == 0 && rerollCatalystCost == 0) {
-            Identifier sprite = REROLL_SPRITES.get(this.isActive(), this.isHoveredOrFocused());
+            Identifier sprite = REROLL_SPRITES.get(this.isActive(), this.isHighlighted());
             // arrow circle
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, this.getX() + 12, this.getY() + 6, 15, 15);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, this.getX() + 12, this.getY() + 6, 15, 15);
         } else {
             // arrow circle
-            Identifier sprite = REROLL_SPRITES.get(this.isActive(), this.isHoveredOrFocused());
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, this.getX() + 3, this.getY() + 6, 15, 15);
+            Identifier sprite = REROLL_SPRITES.get(this.isActive(), this.isHighlighted());
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, this.getX() + 3, this.getY() + 6, 15, 15);
             if (rerollExperiencePointsCost > 0 && rerollCatalystCost > 0) {
                 // level orb
                 this.extractCostOrb(guiGraphics,
@@ -144,8 +148,8 @@ public class RerollButton extends ImageButton implements TickableTexture {
     }
 
     private void extractCostOrb(GuiGraphicsExtractor guiGraphics, int posX, int posY, WidgetSprites widgetSprites, int cost, ChatFormatting color) {
-        Identifier sprite = widgetSprites.get(this.isActive(), this.isHoveredOrFocused());
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, posX, posY, 13, 13);
+        Identifier sprite = widgetSprites.get(this.isActive(), this.isHighlighted());
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, sprite, posX, posY, 13, 13);
         // render shadow on every side to avoid readability issues with colorful background
         Font font = Minecraft.getInstance().font;
         TextColor textColor = TextColor.fromLegacyFormat(color);

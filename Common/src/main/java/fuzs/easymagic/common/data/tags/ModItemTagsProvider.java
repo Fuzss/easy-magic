@@ -1,6 +1,6 @@
 package fuzs.easymagic.common.data.tags;
 
-import fuzs.easymagic.common.init.ModRegistry;
+import fuzs.easymagic.common.init.ModTags;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -16,7 +16,7 @@ public class ModItemTagsProvider extends AbstractTagsProvider<Item> {
 
     @Override
     public void addTags(HolderLookup.Provider provider) {
-        this.tag(ModRegistry.ENCHANTING_CATALYSTS_ITEM_TAG).add(ItemIds.LAPIS_LAZULI);
-        this.tag(ModRegistry.REROLL_CATALYSTS_ITEM_TAG).add(ItemIds.AMETHYST_SHARD);
+        this.tag(ModTags.Items.ENCHANTING_CATALYSTS_ITEM_TAG).add(ItemIds.LAPIS_LAZULI);
+        this.tag(ModTags.Items.REROLL_CATALYSTS_ITEM_TAG).add(ItemIds.AMETHYST_SHARD);
     }
 }

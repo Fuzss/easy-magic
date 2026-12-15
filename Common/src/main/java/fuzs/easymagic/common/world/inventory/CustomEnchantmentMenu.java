@@ -3,7 +3,8 @@ package fuzs.easymagic.common.world.inventory;
 import com.google.common.collect.ImmutableList;
 import fuzs.easymagic.common.EasyMagic;
 import fuzs.easymagic.common.config.ServerConfig;
-import fuzs.easymagic.common.init.ModRegistry;
+import fuzs.easymagic.common.init.ModMenuTypes;
+import fuzs.easymagic.common.init.ModTags;
 import fuzs.easymagic.common.network.ClientboundEnchantmentCluesMessage;
 import fuzs.easymagic.common.util.ChiseledBookshelfHelper;
 import fuzs.easymagic.common.util.PlayerExperienceHelper;
@@ -31,7 +32,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-public class ModEnchantmentMenu extends EnchantmentMenu implements ContainerListener {
+public class CustomEnchantmentMenu extends EnchantmentMenu implements ContainerListener {
     static final Identifier EMPTY_SLOT_LAPIS_LAZULI = Identifier.withDefaultNamespace(
             "container/slot/lapis_lazuli");
     static final Identifier EMPTY_SLOT_AMETHYST_SHARD = Identifier.withDefaultNamespace(
@@ -42,19 +43,19 @@ public class ModEnchantmentMenu extends EnchantmentMenu implements ContainerList
     public final Player player;
     public final List<List<EnchantmentInstance>> clues = Arrays.asList(List.of(), List.of(), List.of());
 
-    public ModEnchantmentMenu(int id, Inventory inventory) {
+    public CustomEnchantmentMenu(int id, Inventory inventory) {
         this(id, inventory, new SimpleContainer(3), ContainerLevelAccess.NULL);
     }
 
-    public ModEnchantmentMenu(int id, Inventory inventory, Container container, ContainerLevelAccess access) {
+    public CustomEnchantmentMenu(int id, Inventory inventory, Container container, ContainerLevelAccess access) {
         super(id, inventory, access);
         this.enchantSlots = container;
         this.player = inventory.player;
         // do these before the override slots, as remote slot list isn't reset properly and this will use the wrong index
-        Slot slot = this.addSlot(new Slot(container, 2, 41, 47) {
+        Slot slot = this.addSlot(new Slot(container, 2, 41, 47, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(ModRegistry.REROLL_CATALYSTS_ITEM_TAG);
+                return itemStack.is(ModTags.Items.REROLL_CATALYSTS_ITEM_TAG);
             }
 
             @Override
@@ -68,16 +69,16 @@ public class ModEnchantmentMenu extends EnchantmentMenu implements ContainerList
             }
         });
         //  manually set slot index as vanilla's AbstractContainerMenu::addSlot normally does that which we cannot use as we want to override default enchantment menu slots
-        this.setSlot(0, new Slot(container, 0, slot.isActive() ? 5 : 15, 47) {
+        this.setSlot(0, new Slot(container, 0, slot.isActive() ? 5 : 15, 47, Slot.Section.INPUT) {
             @Override
             public int getMaxStackSize() {
                 return 1;
             }
         });
-        this.setSlot(1, new Slot(container, 1, slot.isActive() ? 23 : 35, 47) {
+        this.setSlot(1, new Slot(container, 1, slot.isActive() ? 23 : 35, 47, Slot.Section.INPUT) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(ModRegistry.ENCHANTING_CATALYSTS_ITEM_TAG);
+                return itemStack.is(ModTags.Items.ENCHANTING_CATALYSTS_ITEM_TAG);
             }
 
             @Override
@@ -96,7 +97,7 @@ public class ModEnchantmentMenu extends EnchantmentMenu implements ContainerList
 
     @Override
     public MenuType<?> getType() {
-        return ModRegistry.ENCHANTING_MENU_TYPE.value();
+        return ModMenuTypes.ENCHANTING_MENU_TYPE.value();
     }
 
     @Override

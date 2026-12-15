@@ -3,11 +3,11 @@ package fuzs.easymagic.common.client.util;
 import com.google.common.collect.Lists;
 import fuzs.easymagic.common.EasyMagic;
 import fuzs.easymagic.common.config.ServerConfig;
-import fuzs.easymagic.common.init.ModRegistry;
+import fuzs.easymagic.common.init.ModMenuTypes;
 import fuzs.easymagic.common.util.PlayerExperienceHelper;
-import fuzs.easymagic.common.world.inventory.ModEnchantmentMenu;
+import fuzs.easymagic.common.world.inventory.CustomEnchantmentMenu;
 import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.ClientComponentSplitter;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import fuzs.puzzleslib.common.api.util.v1.ComponentHelper;
 import it.unimi.dsi.fastutil.objects.Object2IntLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -51,7 +51,7 @@ public final class EnchantmentTooltipHelper {
     }
 
     private static String getContainerTranslationKey(String string) {
-        return ContentRegistrationHelper.getTranslationKey(ModRegistry.ENCHANTING_MENU_TYPE.key()) + "." + string;
+        return ContentRegistrationHelper.getTranslationKey(ModMenuTypes.ENCHANTING_MENU_TYPE.key()) + "." + string;
     }
 
     public static void gatherSlotEnchantmentsTooltip(List<EnchantmentInstance> slotData, Consumer<Component> tooltipAdder, HolderLookup.Provider registries) {
@@ -127,33 +127,7 @@ public final class EnchantmentTooltipHelper {
         }
     }
 
-    public static void gatherSlotCostsTooltip(int slotIndex, List<Component> tooltipLines, Player player, ModEnchantmentMenu menu) {
-        List<Component> additionalTooltip = Lists.newArrayList();
-        if (!player.getAbilities().instabuild) {
-            int enchantLevels = menu.costs[slotIndex];
-            if (player.experienceLevel < enchantLevels) {
-                additionalTooltip.add((Component.translatable("container.enchant.level.requirement",
-                        enchantLevels)).withStyle(ChatFormatting.RED));
-            } else {
-                getEnchantingComponent(slotIndex + 1,
-                        menu.getGoldCount(),
-                        KEY_ONE_ENCHANT_CATALYST,
-                        KEY_MANY_ENCHANT_CATALYSTS).ifPresent(additionalTooltip::add);
-                getEnchantingComponent(slotIndex + 1,
-                        player.experienceLevel,
-                        KEY_ONE_ENCHANTMENT_LEVEL,
-                        KEY_MANY_ENCHANTMENT_LEVELS).ifPresent(additionalTooltip::add);
-            }
-        }
-        if (!additionalTooltip.isEmpty()) {
-            if (!tooltipLines.isEmpty()) {
-                tooltipLines.add(CommonComponents.EMPTY);
-            }
-            tooltipLines.addAll(additionalTooltip);
-        }
-    }
-
-    public static void gatherRerollTooltip(List<Component> tooltipLines, Player player, ModEnchantmentMenu menu) {
+    public static void gatherRerollTooltip(List<Component> tooltipLines, Player player, CustomEnchantmentMenu menu) {
         tooltipLines.add(Component.translatable(KEY_REROLL).withStyle(ChatFormatting.GRAY));
         List<Component> additionalTooltip = Lists.newArrayList();
         if (!player.getAbilities().instabuild) {

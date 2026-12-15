@@ -1,7 +1,6 @@
 package fuzs.easymagic.common.network;
 
-import fuzs.easymagic.common.client.gui.screens.inventory.ModEnchantmentScreen;
-import fuzs.easymagic.common.world.inventory.ModEnchantmentMenu;
+import fuzs.easymagic.common.world.inventory.CustomEnchantmentMenu;
 import fuzs.puzzleslib.common.api.network.v4.message.MessageListener;
 import fuzs.puzzleslib.common.api.network.v4.message.play.ClientboundPlayMessage;
 import net.minecraft.core.registries.Registries;
@@ -32,14 +31,10 @@ public record ClientboundEnchantmentCluesMessage(int containerId,
         return new MessageListener<Context>() {
             @Override
             public void accept(Context context) {
-                if (context.player().containerMenu instanceof ModEnchantmentMenu menu
+                if (context.player().containerMenu instanceof CustomEnchantmentMenu menu
                         && menu.containerId == ClientboundEnchantmentCluesMessage.this.containerId) {
                     for (int i = 0; i < ClientboundEnchantmentCluesMessage.this.slotData.size(); i++) {
                         menu.clues.set(i, ClientboundEnchantmentCluesMessage.this.slotData.get(i));
-                    }
-
-                    if (context.client().gui.screen() instanceof ModEnchantmentScreen screen) {
-                        screen.tickChildren();
                     }
                 }
             }

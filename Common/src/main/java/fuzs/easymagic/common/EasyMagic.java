@@ -3,7 +3,9 @@ package fuzs.easymagic.common;
 import fuzs.easymagic.common.config.ClientConfig;
 import fuzs.easymagic.common.config.ServerConfig;
 import fuzs.easymagic.common.handler.BlockConversionHandler;
+import fuzs.easymagic.common.init.ModBlockEntityTypes;
 import fuzs.easymagic.common.init.ModRegistry;
+import fuzs.easymagic.common.init.ModTags;
 import fuzs.easymagic.common.network.ClientboundEnchantmentCluesMessage;
 import fuzs.easymagic.common.world.level.block.EnchantingTableContainerBlock;
 import fuzs.puzzleslib.common.api.config.v3.ConfigHolder;
@@ -48,7 +50,8 @@ public class EasyMagic implements ModConstructor {
                 .register(BlockConversionHandler.onRegistryEntryAdded(BLOCK_PREDICATE,
                         EnchantingTableContainerBlock::new,
                         MOD_ID));
-        AddBlockEntityTypeBlocksCallback.EVENT.register(BlockConversionHandler.onAddBlockEntityTypeBlocks(ModRegistry.ENCHANTING_TABLE_BLOCK_ENTITY_TYPE));
+        AddBlockEntityTypeBlocksCallback.EVENT.register(BlockConversionHandler.onAddBlockEntityTypeBlocks(
+                ModBlockEntityTypes.ENCHANTING_TABLE_BLOCK_ENTITY_TYPE));
     }
 
     @Override
@@ -57,11 +60,11 @@ public class EasyMagic implements ModConstructor {
     }
 
     private static void registerEventHandlers() {
-        PlayerInteractEvents.USE_BLOCK.register(BlockConversionHandler.onUseBlock(ModRegistry.UNALTERED_ENCHANTING_TABLES_BLOCK_TAG,
+        PlayerInteractEvents.USE_BLOCK.register(BlockConversionHandler.onUseBlock(ModTags.Blocks.UNALTERED_ENCHANTING_TABLES_BLOCK_TAG,
                 SoundEvents.ENCHANTMENT_TABLE_USE,
                 () -> CONFIG.get(ServerConfig.class).convertVanillaEnchantingTableWhenInteracting));
         ServerResourcesLoadCallback.EVENT.register(EventPhase.FIRST,
-                BlockConversionHandler.onServerResourcesLoad(ModRegistry.UNALTERED_ENCHANTING_TABLES_BLOCK_TAG,
+                BlockConversionHandler.onServerResourcesLoad(ModTags.Blocks.UNALTERED_ENCHANTING_TABLES_BLOCK_TAG,
                         BLOCK_PREDICATE)::accept);
     }
 

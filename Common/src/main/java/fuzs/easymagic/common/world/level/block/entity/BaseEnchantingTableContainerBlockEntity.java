@@ -1,7 +1,6 @@
 package fuzs.easymagic.common.world.level.block.entity;
 
 import fuzs.puzzleslib.common.api.block.v1.entity.BlockEntityHelper;
-import fuzs.puzzleslib.common.api.container.v1.ListBackedContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -19,6 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
+import net.minecraft.world.level.block.entity.ListBackedContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -40,15 +40,15 @@ public abstract class BaseEnchantingTableContainerBlockEntity extends Enchanting
     public void loadAdditional(ValueInput valueInput) {
         super.loadAdditional(valueInput);
         this.lockKey = LockCode.fromTag(valueInput);
-        this.getContainerItems().clear();
-        ContainerHelper.loadAllItems(valueInput, this.getContainerItems());
+        this.getItems().clear();
+        ContainerHelper.loadAllItems(valueInput, this.getItems());
     }
 
     @Override
     protected void saveAdditional(ValueOutput valueOutput) {
         super.saveAdditional(valueOutput);
         this.lockKey.addToTag(valueOutput);
-        ContainerHelper.saveAllItems(valueOutput, this.getContainerItems(), true);
+        ContainerHelper.saveAllItems(valueOutput, this.getItems(), true);
     }
 
     @Override
@@ -88,7 +88,7 @@ public abstract class BaseEnchantingTableContainerBlockEntity extends Enchanting
         super.applyImplicitComponents(componentGetter);
         this.lockKey = componentGetter.getOrDefault(DataComponents.LOCK, LockCode.NO_LOCK);
         componentGetter.getOrDefault(DataComponents.CONTAINER, ItemContainerContents.EMPTY)
-                .copyInto(this.getContainerItems());
+                .copyInto(this.getItems());
     }
 
     @Override
@@ -98,7 +98,7 @@ public abstract class BaseEnchantingTableContainerBlockEntity extends Enchanting
             components.set(DataComponents.LOCK, this.lockKey);
         }
 
-        components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getContainerItems()));
+        components.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(this.getItems()));
     }
 
     @Override

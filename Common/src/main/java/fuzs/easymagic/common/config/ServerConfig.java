@@ -15,8 +15,7 @@ public class ServerConfig implements ConfigCore {
     })
     public boolean rerollEnchantments = true;
     @Config(category = REROLLING_CATEGORY, description = {
-            "Amount of catalyst item taken as a cost for re-rolling enchantments. Set to 0 to disable this kind of cost.",
-            "The default re-roll catalyst is simply lapis lazuli as defined in 'easymagic:enchanting_catalysts'.",
+            "Amount of catalyst item (lapis lazuli by default) taken as a cost for re-rolling enchantments. Set to 0 to disable this kind of cost.",
             "Requires the re-rolling option to be enabled."
     })
     @Config.IntRange(min = 0, max = 64)
@@ -40,7 +39,7 @@ public class ServerConfig implements ConfigCore {
             description = "Blocks without a full collision shape (e.g. torches & carpet) do not block bookshelves placed behind from counting towards current enchanting power.")
     public boolean lenientBookshelves = true;
     @Config(category = REROLLING_CATEGORY, description = {
-            "Catalyst items for re-rolling are defined by the 'easymagic:reroll_catalysts' item tag instead of 'easymagic:enchanting_catalysts' (which includes just lapis lazuli by default).",
+            "This separates catalyst items for re-rolling (amethyst shard by default) from normal enchanting catalysts (lapis lazuli by default).",
             "Unlocks an additional slot for providing those items in the enchanting table interface."
     })
     public boolean dedicatedRerollCatalyst = false;

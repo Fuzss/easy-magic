@@ -1,8 +1,8 @@
 package fuzs.easymagic.common.mixin;
 
-import fuzs.puzzleslib.common.api.util.v1.ValueSerializationHelper;
+import fuzs.easymagic.common.util.ValueSerializationHelper;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -41,7 +41,7 @@ abstract class ChiseledBookShelfBlockEntityMixin extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return ValueSerializationHelper.save(this.problemPath(), registries, (ValueOutput valueOutput) -> {
             ContainerHelper.saveAllItems(valueOutput, this.items, true);
         });

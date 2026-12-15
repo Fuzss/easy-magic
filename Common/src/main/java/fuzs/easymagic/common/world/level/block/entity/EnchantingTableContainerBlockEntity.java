@@ -2,12 +2,13 @@ package fuzs.easymagic.common.world.level.block.entity;
 
 import fuzs.easymagic.common.EasyMagic;
 import fuzs.easymagic.common.config.ServerConfig;
-import fuzs.easymagic.common.init.ModRegistry;
-import fuzs.easymagic.common.world.inventory.ModEnchantmentMenu;
+import fuzs.easymagic.common.init.ModBlockEntityTypes;
+import fuzs.easymagic.common.init.ModTags;
+import fuzs.easymagic.common.world.inventory.CustomEnchantmentMenu;
 import fuzs.puzzleslib.common.api.block.v1.entity.TickingBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -26,7 +27,7 @@ public class EnchantingTableContainerBlockEntity extends BaseEnchantingTableCont
     private final NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
 
     public EnchantingTableContainerBlockEntity(BlockPos blockPos, BlockState blockState) {
-        super(ModRegistry.ENCHANTING_TABLE_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
+        super(ModBlockEntityTypes.ENCHANTING_TABLE_BLOCK_ENTITY_TYPE.value(), blockPos, blockState);
     }
 
     @Override
@@ -41,7 +42,7 @@ public class EnchantingTableContainerBlockEntity extends BaseEnchantingTableCont
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveWithoutMetadata(registries);
     }
 
@@ -55,16 +56,16 @@ public class EnchantingTableContainerBlockEntity extends BaseEnchantingTableCont
     }
 
     @Override
-    public NonNullList<ItemStack> getContainerItems() {
+    public NonNullList<ItemStack> getItems() {
         return this.items;
     }
 
     @Override
     public boolean canPlaceItem(int index, ItemStack itemStack) {
         if (index == 2) {
-            return itemStack.is(ModRegistry.REROLL_CATALYSTS_ITEM_TAG);
+            return itemStack.is(ModTags.Items.REROLL_CATALYSTS_ITEM_TAG);
         } else if (index == 1) {
-            return itemStack.is(ModRegistry.ENCHANTING_CATALYSTS_ITEM_TAG);
+            return itemStack.is(ModTags.Items.ENCHANTING_CATALYSTS_ITEM_TAG);
         } else if (index == 0) {
             return this.items.getFirst().isEmpty();
         } else {
@@ -94,7 +95,7 @@ public class EnchantingTableContainerBlockEntity extends BaseEnchantingTableCont
 
     @Override
     protected AbstractContainerMenu createMenu(int containerId, Inventory playerInventory) {
-        return new ModEnchantmentMenu(containerId,
+        return new CustomEnchantmentMenu(containerId,
                 playerInventory,
                 this,
                 ContainerLevelAccess.create(this.getLevel(), this.worldPosition));

@@ -1,16 +1,17 @@
 package fuzs.easymagic.common.client;
 
 import fuzs.easymagic.common.EasyMagic;
-import fuzs.easymagic.common.client.gui.screens.inventory.ModEnchantmentScreen;
+import fuzs.easymagic.common.client.gui.screens.inventory.CustomEnchantmentScreen;
 import fuzs.easymagic.common.client.handler.ChiseledBookshelfTooltipHandler;
 import fuzs.easymagic.common.client.renderer.blockentity.ModEnchantTableRenderer;
 import fuzs.easymagic.common.handler.BlockConversionHandler;
-import fuzs.easymagic.common.init.ModRegistry;
+import fuzs.easymagic.common.init.ModBlockEntityTypes;
+import fuzs.easymagic.common.init.ModMenuTypes;
+import fuzs.easymagic.common.init.ModTags;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.BlockEntityRenderersContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.BlockStateResolverContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
-import fuzs.puzzleslib.common.api.client.core.v1.context.MenuScreensContext;
+import fuzs.puzzleslib.common.api.client.core.v1.context.BuiltInClientContentContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTagsUpdatedCallback;
 import fuzs.puzzleslib.common.api.client.renderer.v1.model.ModelLoadingHelper;
 import fuzs.puzzleslib.common.api.event.v1.core.EventPhase;
@@ -32,7 +33,7 @@ public class EasyMagicClient implements ClientModConstructor {
 
     private static void registerEventHandlers() {
         ClientTagsUpdatedCallback.EVENT.register(EventPhase.FIRST,
-                BlockConversionHandler.onClientTagsUpdated(ModRegistry.UNALTERED_ENCHANTING_TABLES_BLOCK_TAG,
+                BlockConversionHandler.onClientTagsUpdated(ModTags.Blocks.UNALTERED_ENCHANTING_TABLES_BLOCK_TAG,
                         EasyMagic.BLOCK_PREDICATE)::accept);
     }
 
@@ -59,19 +60,15 @@ public class EasyMagicClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterMenuScreens(MenuScreensContext context) {
-        context.registerMenuScreen(ModRegistry.ENCHANTING_MENU_TYPE.value(), ModEnchantmentScreen::new);
-    }
-
-    @Override
-    public void onRegisterBlockEntityRenderers(BlockEntityRenderersContext context) {
-        context.registerBlockEntityRenderer(ModRegistry.ENCHANTING_TABLE_BLOCK_ENTITY_TYPE.value(),
+    public void onRegisterBuiltInClientContent(BuiltInClientContentContext context) {
+        context.registerMenuScreen(ModMenuTypes.ENCHANTING_MENU_TYPE, CustomEnchantmentScreen::new);
+        context.registerBlockEntityRenderer(ModBlockEntityTypes.ENCHANTING_TABLE_BLOCK_ENTITY_TYPE,
                 ModEnchantTableRenderer::new);
     }
 
     @Override
-    public void onRegisterGuiLayers(GuiLayersContext context) {
-        context.registerGuiLayer(GuiLayersContext.HELD_ITEM_TOOLTIP,
+    public void onRegisterHudLayers(HudLayersContext context) {
+        context.registerHudLayer(HudLayersContext.HELD_ITEM_TOOLTIP,
                 EasyMagic.id("chiseled_bookshelf_tooltip"),
                 ChiseledBookshelfTooltipHandler::render);
     }
