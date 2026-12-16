@@ -9,12 +9,15 @@ import fuzs.easymagic.common.network.ClientboundEnchantmentCluesMessage;
 import fuzs.easymagic.common.util.ChiseledBookshelfHelper;
 import fuzs.easymagic.common.util.PlayerExperienceHelper;
 import fuzs.puzzleslib.common.api.container.v1.QuickMoveRuleSet;
-import net.minecraft.resources.Identifier;
 import fuzs.puzzleslib.common.api.item.v2.EnchantingHelper;
 import fuzs.puzzleslib.common.api.network.v4.MessageSender;
 import fuzs.puzzleslib.common.api.network.v4.PlayerSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.IdMap;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
@@ -23,6 +26,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.Level;
@@ -33,10 +37,8 @@ import java.util.Collections;
 import java.util.List;
 
 public class CustomEnchantmentMenu extends EnchantmentMenu implements ContainerListener {
-    static final Identifier EMPTY_SLOT_LAPIS_LAZULI = Identifier.withDefaultNamespace(
-            "container/slot/lapis_lazuli");
-    static final Identifier EMPTY_SLOT_AMETHYST_SHARD = Identifier.withDefaultNamespace(
-            "container/slot/amethyst_shard");
+    static final Identifier EMPTY_SLOT_LAPIS_LAZULI = Identifier.withDefaultNamespace("container/slot/lapis_lazuli");
+    static final Identifier EMPTY_SLOT_AMETHYST_SHARD = Identifier.withDefaultNamespace("container/slot/amethyst_shard");
     static final int REROLL_CATALYST_SLOT = 38;
     public static final int REROLL_DATA_SLOT = 4;
 
@@ -144,6 +146,7 @@ public class CustomEnchantmentMenu extends EnchantmentMenu implements ContainerL
     }
 
     private void updateLevelsAndClues(RegistryAccess registries, ItemStack itemStack, int enchantingPower) {
+        IdMap<Holder<Enchantment>> holders = registries.lookupOrThrow(Registries.ENCHANTMENT).asHolderIdMap();
         for (int i = 0; i < 3; ++i) {
             this.costs[i] = EnchantmentHelper.getEnchantmentCost(this.random, i, enchantingPower, itemStack);
             if (this.costs[i] < i + 1) {
@@ -160,6 +163,14 @@ public class CustomEnchantmentMenu extends EnchantmentMenu implements ContainerL
             }
 
             this.clues.set(i, this.createClue(enchantmentList));
+            if (this.costs[i] > 0) {
+                EnchantmentInstance enchantment = enchantmentList.getFirst();
+                this.enchantClue[i] = holders.getId(enchantment.enchantment());
+                this.levelClue[i] = enchantment.level();
+            } else {
+                this.enchantClue[i] = -1;
+                this.levelClue[i] = -1;
+            }
         }
     }
 
@@ -296,7 +307,9 @@ public class CustomEnchantmentMenu extends EnchantmentMenu implements ContainerL
                 .addContainerSlotRule(REROLL_CATALYST_SLOT, (Slot slot) -> {
                     return EasyMagic.CONFIG.get(ServerConfig.class).dedicatedRerollCatalyst();
                 })
-                .addContainerSlotRule(0, (Slot slot) -> slot.getItem().isEnchantable())
+                .addContainerSlotRule(0, (Slot slot) -> {
+                    return slot.getItem().isEnchantable();
+                })
                 .addInventoryRules()
                 .addInventoryCompartmentRules()
                 .quickMoveStack(player, index);
