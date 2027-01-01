@@ -1,5 +1,11 @@
 {
   "container.enchant.reroll": "Обновить чары",
   "container.enchant.experience.one": "1 очко опыта",
-  "container.enchant.experience.many": "%s очков опыта"
+  "container.enchant.experience.many": "%s очков опыта",
+  "tag.item.easymagic.reroll_catalysts": "Reroll Катализаторы",
+  "tag.item.easymagic.enchanting_catalysts": "Очаровательные катализаторы",
+  "tag.block.easymagic.unaltered_enchanting_tables": "Неизменные очаровательные столы",
+  "container.invalidBlock": "Невозможно открыть. Разбить и заменить на использование.",
+  "container.enchant.reroll.one": "1 Аметист Шард",
+  "container.enchant.reroll.many": "%s Аметист Шардс"
 }
